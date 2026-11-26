@@ -9,7 +9,7 @@ app.set("trust proxy", 1);
 const origins = (process.env.CLIENT_ORIGINS || "")
   .split(",").map((v) => v.trim()).filter(Boolean);
 
-app.use(cors({ origin: origins }));
+app.use(cors());
 app.use(express.json());
 
 app.get("/", (req, res) => {
